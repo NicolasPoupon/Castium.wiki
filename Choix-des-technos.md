@@ -20,11 +20,12 @@
 <h2 data-start="1005" data-end="1043">Vue d’ensemble des options étudiées</h2>
 <p data-start="1045" data-end="1088">Nous avons étudié trois grandes approches :</p>
 <div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
-Option | Coût | Mise en place | Maintenance | Avantages principaux | Inconvénients principaux
--- | -- | -- | -- | -- | --
-PaaS / Serverless | Gratuit (MVP) | Très rapide | Faible | Déploiement Git, SSL, simplicité | Limites free tier
-VPS gratuit | Gratuit (rare) | Moyenne à longue | Élevée | Contrôle total | Configuration et sécurité complexes
-Plateformes tout-en-un | Gratuit | Très rapide | Faible | Aucun setup | Très limité, peu scalable
+| Option                   | Coût            | Mise en place        | Maintenance | Avantages principaux              | Inconvénients principaux                |
+|--------------------------|-----------------|----------------------|-------------|-----------------------------------|-----------------------------------------|
+| PaaS / Serverless        | Gratuit (MVP)   | Très rapide          | Faible      | Déploiement Git, SSL, simplicité  | Limites du free tier                    |
+| VPS gratuit              | Gratuit (rare)  | Moyenne à longue     | Élevée      | Contrôle total                    | Configuration et sécurité complexes     |
+| Plateformes tout-en-un   | Gratuit         | Très rapide          | Faible      | Aucun setup                       | Très limité, peu scalable               |
+
 
 </div></div>
 <h3 data-start="4711" data-end="4737">Justification du choix</h3>
