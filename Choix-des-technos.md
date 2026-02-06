@@ -19,7 +19,6 @@
 <hr data-start="1000" data-end="1003">
 <h2 data-start="1005" data-end="1043">Vue d’ensemble des options étudiées</h2>
 <p data-start="1045" data-end="1088">Nous avons étudié trois grandes approches :</p>
-<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
 | Option                   | Coût            | Mise en place        | Maintenance | Avantages principaux              | Inconvénients principaux                |
 |--------------------------|-----------------|----------------------|-------------|-----------------------------------|-----------------------------------------|
 | PaaS / Serverless        | Gratuit (MVP)   | Très rapide          | Faible      | Déploiement Git, SSL, simplicité  | Limites du free tier                    |
