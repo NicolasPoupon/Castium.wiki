@@ -1,4 +1,3 @@
-# Doc 2 - Tous les outils qu'on utilise et pourquoi
 
 ## 1. Stack principale
 
