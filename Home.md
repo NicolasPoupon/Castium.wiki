@@ -1,1 +1,3 @@
-**Castium **est une plateforme multimédia moderne permettant de centraliser musique, podcasts, vidéos, images, TV, radio et bien d'autres tout en combinant sources locales, cloud et services tiers.
+<p align="center"style="padding: 28px 0;">
+  <img src="documentation/branding/Logo.svg" alt="Castium" width="220" />
+</p>
