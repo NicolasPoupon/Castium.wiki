@@ -1,4 +1,3 @@
-# Doc 6 - Présentation de la solution Castium
 
 ## 0. Cadre du sujet
 
