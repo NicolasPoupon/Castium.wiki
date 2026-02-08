@@ -1,5 +1,7 @@
+
+
 <p align="center" style="padding: 24px 0 10px 0;">
-  <img src="Logo.svg" alt="Castium" width="200" />
+  ![Logo](https://github.com/user-attachments/assets/a2e670d4-f742-4907-ad27-df7626094c32)
 </p>
 
 <h1 align="center">Castium Documentation Hub</h1>
