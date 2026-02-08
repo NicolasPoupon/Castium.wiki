@@ -1,4 +1,3 @@
-# Doc 1 - Choix techniques avec comparaison chiffrée
 
 ## 1. Objectif
 
