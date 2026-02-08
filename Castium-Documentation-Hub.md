@@ -1,5 +1,5 @@
 <p align="center" style="padding: 24px 0 10px 0;">
-  <img src="../branding/Logo.svg" alt="Castium" width="200" />
+  <img src="Logo.svg" alt="Castium" width="200" />
 </p>
 
 <h1 align="center">Castium Documentation Hub</h1>
@@ -12,6 +12,8 @@
   <img src="https://img.shields.io/badge/Documents-14-0EA5E9" alt="14 documents" />
   <img src="https://img.shields.io/badge/Stack-Nuxt%20%7C%20Supabase-22C55E" alt="Stack" />
   <img src="https://img.shields.io/badge/Focus-Tech%20%7C%20QA%20%7C%20Process-334155" alt="Focus" />
+![Logo](https://github.com/user-attachments/assets/cda09e4e-7863-437c-b94c-3a39495bb41a)
+
 </p>
 
 <p align="center">
