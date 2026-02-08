@@ -22,8 +22,9 @@
 </p>
 
 <p align="center">
-  <img src="../screenshots/landing.png" alt="Castium landing" width="760" />
+  <img width="1922" height="1225" alt="Capture d&#39;écran 2026-02-08 213004" src="https://github.com/user-attachments/assets/4f890d4a-c9d8-49fa-ac5e-41516c9fcb3d" />
 </p>
+
 
 ## Navigation Rapide
 
