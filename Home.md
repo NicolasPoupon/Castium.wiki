@@ -73,7 +73,3 @@
 1. Utiliser cette page comme homepage du wiki.
 2. Ouvrir les docs via les sections ci-dessus selon le contexte (stratégie, technique, QA).
 3. Mettre à jour d'abord les docs concernés, puis revenir ici si des titres/fichiers changent.
-
-## Note de Numérotation
-
-La demande initiale contenait un doublon de numéro `Doc 11`. Le pack final conserve tous les contenus en allant jusqu'à `Doc 14`.
