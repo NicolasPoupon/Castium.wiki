@@ -55,9 +55,3 @@ Contrainte de sujet:
 - Mode hors-ligne pour certains contenus.
 - Profiling d'usage et dashboard personnel.
 
-## 6. Critères d'acceptation (soutenance)
-
-1. Montrer l'alignement avec le besoin \"type Kodi\".
-2. Justifier les choix techniques avec comparaison argumentée.
-3. Démontrer la conduite de projet (collaboration, CI, qualité, tests).
-4. Présenter un plan d'amélioration crédible post-livraison.
