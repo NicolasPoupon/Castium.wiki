@@ -1,113 +1,213 @@
+# Décisions d’architecture et choix technologiques – Castium
 
 ## 1. Objectif
 
-Ce document explique pourquoi Castium a retenu:
+Ce document décrit et justifie les choix technologiques réalisés pour le projet **Castium**, notamment :
 
-- Nuxt (au lieu d'un setup React nu),
-- Supabase (au lieu d'un backend BaaS non-SQL),
-- Vercel comme cible de déploiement web.
+- le framework frontend,
+- la stratégie backend (PaaS vs VPS vs self-host),
+- la sélection du backend (auth, base de données, stockage),
+- la cible de déploiement web.
 
-## 2. Méthode de comparaison
+L’objectif principal était de **livrer rapidement un MVP fonctionnel**, tout en conservant une architecture **réaliste, maintenable et proche des pratiques industrielles**.
 
-Score global par option:
+---
 
-- Coût (30%)
-- Couverture fonctionnelle native (30%)
-- Vitesse de livraison (20%)
-- Complexité d'exploitation (20%)
+## 2. Méthodologie de décision
 
-Score final sur 100.
+Les technologies ont été évaluées à l’aide d’une matrice pondérée selon les critères suivants :
 
-## 3. Frontend: Nuxt vs React (+Vite)
+- **Coût (30 %)** – priorité aux offres gratuites (free tier)
+- **Couverture fonctionnelle native (30 %)**
+- **Vitesse de livraison / DX (20 %)**
+- **Complexité d’exploitation (20 %)**
 
-### 3.1 Besoins projet (quantifiés)
+Score final exprimé sur **100**.
 
-Castium frontend actuel:
+---
 
-- 17 pages (`castium/app/pages`)
-- 24 composables (`castium/app/composables`)
-- 12 composants réutilisables (`castium/app/components`)
-- i18n multi-langues (`fr`, `en`, `pl`)
-- middleware global d'auth
-- routes API serveur (`castium/server/api`)
+## 3. Choix du frontend
 
-### 3.2 Matrice chiffrée
+### 3.1 Besoins du projet
+
+Le frontend Castium comprend actuellement :
+
+- 17 pages
+- 24 composables
+- 12 composants UI réutilisables
+- Internationalisation (`fr`, `en`, `pl`)
+- Middleware global d’authentification
+- Routes serveur intégrées (API)
+- Besoin de **SSR** (SEO et performance perçue)
+
+---
+
+### 3.2 Technologies frontend étudiées
+
+| Technologie | Remarques |
+|---|---|
+| **Nuxt 4** | Framework Vue full-stack (SSR, routing, API, auto-imports) |
+| React + Vite | Setup manuel (router, SSR, auth, API) |
+| Next.js | SSR solide mais plus lourd et plus opinionated |
+| Vue + Vite | Léger mais peu structurant pour une app complète |
+| SvelteKit | DX intéressante mais moins maîtrisée par l’équipe |
+
+---
+
+### 3.3 SSR, DX et objectif d’apprentissage
+
+Les motivations principales pour Nuxt :
+
+- **SSR natif**, sans configuration complexe
+- API backend intégrées via Nitro
+- Structure de projet claire et conventionnelle
+- Réduction drastique du boilerplate
+- Volonté de **tester et apprendre une technologie moderne** largement utilisée en production
+
+Le SSR était requis pour :
+- améliorer le SEO,
+- éviter les temps de chargement client-only,
+- se rapprocher d’un environnement de production réel.
+
+---
+
+### 3.4 Matrice de comparaison frontend
 
 | Critère | Nuxt 4 | React + Vite |
 |---|---:|---:|
-| Couverture native (routing, middleware, API server, config runtime, auto-imports) | 5/5 | 2/5 |
-| Dépendances "structurantes" à ajouter pour un socle équivalent | ~0 à 2 | ~5 à 8 |
-| Vitesse de démarrage projet (estimation équipe) | 5/5 | 3/5 |
+| Couverture native (routing, SSR, API, middleware) | 5/5 | 2/5 |
+| Dépendances nécessaires | 5/5 | 2/5 |
+| Vitesse de livraison | 5/5 | 3/5 |
 | Flexibilité brute | 4/5 | 5/5 |
-| Score pondéré | **89/100** | **68/100** |
+| **Score pondéré** | **89/100** | **68/100** |
 
-### 3.3 Décision
+---
 
-Nuxt a été retenu car le projet demandait une base complète rapidement avec moins d'assemblage manuel.
+### 3.5 Décision
 
-## 4. Backend BaaS: Supabase vs Firebase vs Appwrite Cloud
+**Nuxt 4** a été retenu pour son excellent compromis entre productivité, structure, SSR natif et valeur pédagogique.
 
-### 4.1 Exigences Castium
+---
 
-- Auth utilisateur + OAuth
-- Base relationnelle (playlists, likes, jonctions)
-- Stockage médias (music, videos, podcasts, photos)
-- Contrôle fin d'accès (RLS)
+## 4. Stratégie backend : PaaS vs VPS vs self-hosted
 
-### 4.2 Chiffres de référence
+Avant de choisir un backend précis, la **stratégie d’hébergement** a été comparée.
 
-- Supabase: plan Pro à partir de **$25/mois**.
-- Supabase "Micro" additionnel (plan payé): **$10/mois**.
-- Appwrite Cloud Pro: à partir de **$25/mois**.
-- Firebase (Blaze): modèle principalement **pay-as-you-go**.
+### 4.1 Contraintes MVP
 
-### 4.3 Matrice chiffrée
+- Coût nul (free tier)
+- Mise en place rapide
+- URL publique
+- Authentification + base de données
+- Maintenance minimale (petite équipe)
 
-| Critère | Supabase | Firebase | Appwrite Cloud |
+---
+
+### 4.2 Comparaison des stratégies
+
+| Option | Coût | Rapidité | Maintenance | Points forts | Points faibles |
+|---|---|---|---|---|---|
+| **PaaS / serverless** | Gratuit | Très rapide | Faible | Déploiement Git, SSL, auth intégrée | Limites free tier |
+| VPS gratuit | Gratuit (rare) | Moyenne | Élevée | Contrôle total | Sécurité & ops |
+| Replit / Glitch | Gratuit | Très rapide | Faible | Simplicité | Ressources très limitées |
+
+---
+
+### 4.3 Décision de stratégie
+
+➡ **PaaS / serverless retenu**
+
+Raisons :
+- Meilleur compromis pour un MVP
+- Permet de se concentrer sur le produit
+- Découverte d’une approche très utilisée en industrie
+- Migration vers VPS possible ultérieurement
+
+---
+
+## 5. Choix du backend BaaS (après sélection du PaaS)
+
+### 5.1 Exigences backend Castium
+
+- Authentification + OAuth
+- Modèle relationnel (playlists, likes, relations)
+- Stockage média
+- Sécurité fine via politiques d’accès
+
+---
+
+### 5.2 Matrice comparative BaaS
+
+| Critère | Supabase | Firebase | Appwrite |
 |---|---:|---:|---:|
-| SQL relationnel natif | 5/5 | 2/5 | 4/5 |
-| RLS intégrée côté DB | 5/5 | 2/5 | 3/5 |
-| Coût d'entrée (base) | 4/5 | 4/5 | 4/5 |
-| Alignement avec schéma Castium actuel | 5/5 | 2/5 | 3/5 |
-| Score pondéré | **92/100** | **57/100** | **71/100** |
+| Base SQL relationnelle | 5/5 | 2/5 | 4/5 |
+| RLS native | 5/5 | 2/5 | 3/5 |
+| Exploitabilité free tier | 4/5 | 4/5 | 4/5 |
+| Adéquation schéma Castium | 5/5 | 2/5 | 3/5 |
+| **Score pondéré** | **92/100** | **57/100** | **71/100** |
 
-### 4.4 Décision
+---
 
-Supabase est le meilleur fit pour la structure relationnelle de Castium + sécurité par politiques SQL.
+### 5.3 Décision backend
 
-## 5. Déploiement frontend: Vercel vs Netlify vs Render
+**Supabase** a été retenu pour :
+- son modèle relationnel SQL,
+- sa sécurité RLS intégrée,
+- son free tier adapté à un MVP,
+- sa bonne intégration avec Nuxt.
 
-### 5.1 Chiffres de référence
+---
 
-- Vercel Pro: **$20/mois par membre**.
-- Netlify Pro: **$19/mois par membre**.
-- Render Team/Professional: **$19/mois par membre**, avec coûts compute séparés (ex: instance de base à partir de $6/mois).
+## 6. Déploiement frontend
 
-### 5.2 Matrice chiffrée
+| Plateforme | Score |
+|---|---:|
+| **Vercel** | **93/100** |
+| Netlify | 82/100 |
+| Render | 69/100 |
 
-| Critère | Vercel | Netlify | Render |
-|---|---:|---:|---:|
-| Intégration front moderne (DX) | 5/5 | 4/5 | 3/5 |
-| Simplicité de pipeline web | 5/5 | 4/5 | 3/5 |
-| Coût équipe (ordre de grandeur) | 4/5 | 4/5 | 4/5 |
-| Adéquation Nuxt/Nitro | 5/5 | 4/5 | 3/5 |
-| Score pondéré | **93/100** | **82/100** | **69/100** |
+**Vercel** a été choisi pour :
+- sa compatibilité native Nuxt/Nitro,
+- son excellente DX,
+- son CI/CD simple,
+- son free tier suffisant pour le projet.
 
-### 5.3 Décision
+---
 
-Vercel est retenu comme cible prioritaire pour la partie web (simplicité CI/CD et expérience dev).
+## 7. Réalité du free tier
 
-## 6. Conclusion synthétique
+Le stack final fonctionne **entièrement sur des offres gratuites** :
 
-Choix validés:
+- Nuxt + Vercel (free)
+- Supabase (free tier)
 
-- Front: **Nuxt 4**
-- Backend data/auth/storage: **Supabase**
-- Hébergement web cible: **Vercel**
+Limitations connues :
+- quotas CPU / stockage,
+- cold starts,
+- streaming limité.
 
-Ces choix maximisent la vitesse de livraison tout en gardant une architecture sécurisée et maintenable.
+Ces contraintes sont acceptables pour un MVP.
 
-## 7. Sources
+---
+
+## 8. Synthèse finale
+
+**Architecture retenue :**
+
+- Frontend : **Nuxt 4**
+- Backend (auth, DB, storage) : **Supabase**
+- Déploiement web : **Vercel**
+
+Cette stack maximise :
+- la vitesse de livraison,
+- la maintenabilité,
+- la cohérence architecturale,
+- la valeur d’apprentissage,
+tout en restant évolutive vers une infrastructure plus avancée.
+
+---
+
+## 9. Sources
 
 - Vercel pricing: https://vercel.com/pricing
 - Netlify pricing: https://www.netlify.com/pricing/
