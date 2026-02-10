@@ -50,7 +50,7 @@ Pipeline:
 
 Schéma de fonctionnement:
 
-<img width="1506" height="1413" alt="image" src="https://github.com/user-attachments/assets/9eb322dd-8b3d-4b2e-81d4-600e339f1f53" />
+<img width="1506" alt="image" src="https://github.com/user-attachments/assets/9eb322dd-8b3d-4b2e-81d4-600e339f1f53" />
 
 ## 4. Limites actuelles
 
