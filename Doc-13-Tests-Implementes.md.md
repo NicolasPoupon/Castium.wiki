@@ -50,7 +50,7 @@ Pipeline:
 
 Schéma de fonctionnement:
 
-![Schema CI tests et couverture](../screenshots/tests-coverage-ci-flow.svg)
+<img width="1506" height="1413" alt="image" src="https://github.com/user-attachments/assets/9eb322dd-8b3d-4b2e-81d4-600e339f1f53" />
 
 ## 4. Limites actuelles
 
@@ -64,15 +64,3 @@ Schéma de fonctionnement:
 2. ajouter un lot E2E minimal sur les flows critiques (auth + lecture media).
 3. couvrir prioritairement les composables métier volumineux (cloud/local media, radio, video upload).
 4. ajouter une métrique de tendance de couverture par PR.
-
----
-
-<p align="center">
-  <img src="../branding/Logo.svg" alt="Castium" width="72" />
-</p>
-
-<p align="center">
-  <strong>Castium Docs</strong><br/>
-  <a href="./INDEX.md">Hub</a> · <a href="../../README.md">README</a> · <a href="../../LICENSE">Licence MIT</a><br/>
-  <em>Mise à jour: 2026-02-10</em>
-</p>
